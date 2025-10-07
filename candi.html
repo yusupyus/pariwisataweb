@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Candi Borobudur</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <style>
+   /* ====== BACKGROUND DENGAN LAMPU-LAMPU ====== */
+   body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at bottom, #1b0033, #000);
+      color: white;
+      padding: 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .light {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.5);
+      animation: moveLights 10s infinite ease-in-out alternate;
+    }
+
+    @keyframes moveLights {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(50vh) scale(1.2); opacity: 1; }
+      100% { transform: translateY(-50vh) scale(0.8); opacity: 0.5; }
+    }
+
+    /* ====== CARD UTAMA ====== */
+    .card {
+      width: 850px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 35px #a855f7, 0 0 60px #7209b7;
+    }
+
+    .card-img-top {
+      height: 300px;
+      object-fit: cover;
+      border-bottom: 3px solid #8a2be2;
+    }
+
+    .card-title {
+      text-align: center;
+      color: #e0b3ff;
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-shadow: 0 0 15px #b5179e, 0 0 25px #7209b7;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #8a2be2, 0 0 20px #4895ef; }
+      to { text-shadow: 0 0 30px #b5179e, 0 0 50px #7209b7; }
+    }
+
+    .card-text {
+      text-align: justify;
+      line-height: 1.8;
+      font-size: 15px;
+      color: #f2eaff;
+    }
+
+    .section-title {
+      color: #c77dff;
+      font-weight: 600;
+      margin-top: 25px;
+      text-shadow: 0 0 8px #a855f7;
+    }
+
+    ul li {
+      color: #e4d4ff;
+    }
+
+    /* ====== TOMBOL ====== */
+    .btn-candi {
+      display: inline-block;
+      background: linear-gradient(90deg, #7209b7, #4361ee);
+      color: white;
+      border-radius: 30px;
+      padding: 12px 35px;
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 20px;
+      box-shadow: 0 0 15px #7209b7;
+      transition: all 0.3s ease;
+    }
+
+    .btn-saloka:hover {
+      background: linear-gradient(90deg, #b5179e, #4895ef);
+      box-shadow: 0 0 25px #b5179e, 0 0 40px #4895ef;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      color: #cdb4db;
+      margin-top: 30px;
+      font-size: 14px;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* ANIMASI MUNCUL */
+    .fade-in {
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .card {
+        width: 95%;
+      }
+      body {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Efek lampu nyala -->
+  <div class="light"></div>
+  <div class="light"></div>
+  <div class="light"></div>
+
+  <div class="card fade-in">
+    <img class="card-img-top" src="cnd.jpg" alt="Candi Borobudur">
+    <div class="card-body">
+      <h4 class="card-title">Tentang Candi Borobudur</h4>
+
+      <p class="card-text">
+        <strong>Candi Borobudur</strong> merupakan salah satu warisan budaya dan keajaiban arsitektur dunia yang terletak di Kabupaten Magelang, Jawa Tengah. Candi ini dibangun sekitar abad ke-8 hingga ke-9 Masehi oleh Raja Samaratungga dari <strong>Dinasti Syailendra</strong> pada masa kejayaan agama Buddha Mahayana di Nusantara.
+      </p>
+
+      <p class="card-text">
+        Setelah masa kejayaan kerajaan-kerajaan Buddha berakhir dan Islam mulai masuk ke Jawa, Candi Borobudur sempat ditinggalkan dan tertimbun abu vulkanik dari Gunung Merapi. Pada tahun 1814, candi ini ditemukan kembali oleh <strong>Thomas Stamford Raffles</strong>, dan direstorasi oleh Pemerintah Indonesia serta <strong>UNESCO</strong> pada tahun 1975–1982.
+      </p>
+
+      <h5 class="section-title">🏯 Arsitektur & Makna</h5>
+      <p class="card-text">
+        Borobudur dibangun dengan sekitar <strong>2 juta balok batu andesit</strong> tanpa semen, menggunakan sistem kunci dan tekanan antar batu. Candi ini memiliki <strong>9 tingkat</strong> yang menggambarkan konsep kosmologi Buddha: <em>Kamadhatu</em>, <em>Rupadhatu</em>, dan <em>Arupadhatu</em>.
+      </p>
+
+      <h5 class="section-title">📍 Lokasi & Akses</h5>
+      <p class="card-text">
+        Alamat: <em>Jalan Badrawati, Borobudur, Magelang, Jawa Tengah</em><br>
+        Buka setiap hari pukul <strong>07.00 – 17.00 WIB</strong>.
+      </p>
+
+      <h5 class="section-title">🎫 Harga Tiket</h5>
+      <p class="card-text">
+        <ul>
+          <li>Dewasa: Rp50.000</li>
+          <li>Anak-anak: Rp25.000</li>
+          <li>Mancanegara: USD 25</li>
+        </ul>
+      </p>
+
+      <h5 class="section-title">🌸 Daya Tarik</h5>
+      <p class="card-text">
+        Selain keindahan arsitekturnya, Borobudur juga menjadi pusat kegiatan spiritual seperti <strong>Waisak</strong> setiap tahun, serta menawarkan panorama Gunung Merapi dan Merbabu yang megah.
+      </p>
+
+      <div class="text-center mt-4">
+        <a href="https://borobudurpark.com" target="_blank" class="btn-candi">🌐 Kunjungi Website Resmi</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Informasi Wisata Candi Borobudur | Desain oleh x Yusup
+  </footer>
+
+</body>
+</html>

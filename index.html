@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WEB PARIWISATA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at bottom, #0a001a, #000);
+      overflow-x: hidden;
+      color: white;
+      position: relative;
+    }
+
+    /* 💡 Efek lampu bokeh animasi */
+    .lights {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .light {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.5);
+      animation: moveLights 10s infinite ease-in-out alternate;
+    }
+
+    @keyframes moveLights {
+      0% { transform: translateY(0) scale(1); opacity: 0.7; }
+      50% { transform: translateY(50vh) scale(1.2); opacity: 1; }
+      100% { transform: translateY(-50vh) scale(0.8); opacity: 0.5; }
+    }
+
+    /* 🎇 Hero section */
+    .hero {
+      background: linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.9)), 
+                  url('wisata.jpg') center/cover no-repeat;
+      text-align: center;
+      padding: 150px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 0 20px #8a2be2, 0 0 40px #5e60ce;
+      animation: glow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #8a2be2, 0 0 20px #5e60ce; }
+      to { text-shadow: 0 0 30px #b5179e, 0 0 60px #7209b7; }
+    }
+
+    .hero p {
+      color: #f0e6ff;
+      font-size: 1.2rem;
+      animation: fadeInUp 2s ease;
+    }
+
+    /* 🌈 Navbar */
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 5;
+    }
+
+    .navbar-brand, .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-link:hover {
+      color: #b892ff !important;
+      text-shadow: 0 0 8px #b892ff;
+    }
+
+    /* 🪄 Card wisata */
+    .container h2 {
+      font-weight: 700;
+      color: #d4bfff;
+      margin-bottom: 40px;
+      z-index: 1;
+      position: relative;
+      animation: fadeInDown 1.5s ease;
+      text-shadow: 0 0 10px #8a2be2;
+    }
+
+    .card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      background-color: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      color: white;
+      z-index: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 0 25px #a855f7, 0 0 50px #5e60ce;
+    }
+
+    .card-img-top {
+      height: 180px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #7209b7, #4361ee);
+      border: none;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px #7209b7;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #b5179e, #4895ef);
+      box-shadow: 0 0 25px #b5179e, 0 0 40px #4895ef;
+      transform: scale(1.05);
+    }
+
+    /* 🌌 Footer */
+    footer {
+      background: linear-gradient(90deg, #3a0ca3, #7209b7);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 15px;
+      margin-top: 60px;
+      box-shadow: 0 -2px 10px rgba(255, 255, 255, 0.2);
+      z-index: 3;
+      position: relative;
+    }
+
+    /* ✨ Animasi muncul */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 💡 Efek lampu berpendar -->
+  <div class="lights">
+    <div class="light" style="top: 10%; left: 15%; animation-delay: 0s;"></div>
+    <div class="light" style="top: 40%; left: 70%; animation-delay: 2s;"></div>
+    <div class="light" style="top: 80%; left: 50%; animation-delay: 4s;"></div>
+    <div class="light" style="top: 30%; left: 20%; animation-delay: 1s;"></div>
+    <div class="light" style="top: 60%; left: 80%; animation-delay: 3s;"></div>
+  </div>
+
+  <!-- 🌄 Hero -->
+  <div class="hero">
+    <h1>WEBSITE PARIWISATA INDONESIA</h1>
+    <p>Temukan pesona alam, budaya, dan hiburan terbaik Nusantara ✨</p>
+  </div>
+
+  <!-- 🚀 Navbar -->
+  <nav class="navbar navbar-expand-sm navbar-dark sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Pariwisata</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarsExample">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="saloka.html">Saloka</a></li>
+          <li class="nav-item"><a class="nav-link" href="candi.html">Candi Borobudur</a></li>
+          <li class="nav-item"><a class="nav-link" href="jatim.html">Jatim Park 2</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 🏖️ Konten --> 
+  <div class="container text-center mt-5">
+    <h2>Destinasi Wisata Terpopuler</h2>
+
+    <div class="d-flex justify-content-center flex-wrap gap-4 mt-4">
+
+      <div class="card" style="width: 18rem;">
+        <img src="selo.webp" class="card-img-top" alt="Saloka">
+        <div class="card-body">
+          <h4 class="card-title">SALOKA</h4>
+          <p class="card-text">Taman rekreasi tematik terbesar di Jawa Tengah dengan wahana modern dan nuansa lokal yang unik.</p>
+          <a href="saloka.html" class="btn btn-primary">Selengkapnya</a>
+        </div>
+      </div>
+
+      <div class="card" style="width: 18rem;">
+        <img src="cdn.jpeg" class="card-img-top" alt="Candi Borobudur">
+        <div class="card-body">
+          <h4 class="card-title">CANDI BOROBUDUR</h4>
+          <p class="card-text">Warisan dunia UNESCO yang menyimpan keagungan arsitektur Buddha abad ke-8 di Magelang.</p>
+          <a href="candi.html" class="btn btn-primary">Selengkapnya</a>
+        </div>
+      </div>
+
+      <div class="card" style="width: 18rem;">
+        <img src="Museum-Satwa.jpg" class="card-img-top" alt="Jatim Park 2">
+        <div class="card-body">
+          <h4 class="card-title">JATIM PARK 2</h4>
+          <p class="card-text">Wisata edukatif di Kota Batu dengan kebun binatang modern, museum satwa, dan taman hijau interaktif.</p>
+          <a href="jatim.html" class="btn btn-primary">Selengkapnya</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 🌠 Footer -->
+  <footer>
+    © 2025 Website Pariwisata Indonesia | Dibuat dengan ✨ oleh Yusup
+  </footer>
+
+</body>
+</html>
